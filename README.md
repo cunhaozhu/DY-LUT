@@ -2,6 +2,8 @@
 
 Paper: https://arxiv.org/abs/2607.22801
 
+Supplementary material: [supplementary/DY-LUT_supplementary.pdf](supplementary/DY-LUT_supplementary.pdf)
+
 DY-LUT is an underwater image enhancement model based on depth-aware lookup tables
 in YCbCr space.
 
