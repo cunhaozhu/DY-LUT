@@ -2,12 +2,12 @@
 
 Paper: https://arxiv.org/abs/2607.22801
 
+Project page: https://cunhaozhu.github.io/DY-LUT/
+
 Supplementary material: [supplementary/DY-LUT_supplementary.pdf](supplementary/DY-LUT_supplementary.pdf)
 
 DY-LUT is an underwater image enhancement model based on depth-aware lookup tables
 in YCbCr space.
-
-<video src="https://github.com/user-attachments/assets/f773cf19-93d6-462a-a45e-8f9687e83e3e" controls></video>
 
 The released checkpoint is `checkpoints/paper_release/best_model.pth`.
 
