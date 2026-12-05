@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DY-LUT: Depth-Aware YCbCr Lookup Tables for Real-Time Underwater Image Enhancement</title>
+<meta name="description" content="Accepted to AAAI 2027. A 3.56M depth-aware lookup-table network for real-time underwater image enhancement: 23.245 dB on UIEB-90 and about 7 ms adaptive 4K inference.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<style>
+  .switch {
+    display: inline-flex;
+    gap: 0;
+    padding: 4px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+  }
+  .switch button {
+    width: 130px; padding: 10px 0; font-size: 17px; font-weight: 700;
+    background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.85);
+    border: 0; border-radius: 999px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .switch button.on { background: #fff; color: #0f172a; }
+  .topbar { margin-bottom: 24px; }
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 4px;
+    background: rgba(0,0,0,0.42);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+  }
+  .switch-label {
+    padding: 9px 18px;
+    font-size: 14px; font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-right: 1px solid rgba(255,255,255,0.18);
+    margin-right: 4px;
+  }
+  .switch button {
+    width: 110px; padding: 9px 0; font-size: 15px; font-weight: 700;
+    background: transparent; color: rgba(255,255,255,0.70);
+    border: 0; border-radius: 999px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .switch button.on { background: #fff; color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="ocean" id="ocean" aria-hidden="true"></div>
+<div class="rov" id="rov" aria-hidden="true"><img src="media/rov.png" alt=""></div>
+
+<div class="more">
+  <button class="more-btn" id="moreBtn" type="button" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+    More Works
+    <span class="caret">▾</span>
+  </button>
+  <div class="more-menu" id="moreMenu">
+    <p class="more-head">More from our group</p>
+    <a href="https://cunhaozhu.github.io/AquaWAM/">
+      <b>AquaWAM</b>
+      <span>A Dynamics-aware World Action Model for Underwater Embodied Agents</span>
+      <em>Project page →</em>
+    </a>
+    <a href="https://cunhaozhu.github.io/DY-LUT/">
+      <b>DY-LUT</b>
+      <span>Depth-Aware YCbCr Lookup Tables for Real-Time Underwater Image Enhancement</span>
+      <em>Project page →</em>
+    </a>
+    <a href="https://github.com/cunhaozhu/DY-LUT" style="padding-top:4px;padding-bottom:10px;margin-top:-8px;">
+      <em style="font-size:13px;color:#64748b;">GitHub →</em>
+    </a>
+    <a href="https://cunhaozhu.github.io/PIC-UIE/">
+      <b>PIC-UIE</b>
+      <span>Predicting Image-Adaptive Corrections for Lightweight Underwater Image Enhancement</span>
+      <em>Project page →</em>
+    </a>
+    <a href="https://github.com/cunhaozhu/PIC-UIE" style="padding-top:4px;padding-bottom:10px;margin-top:-8px;">
+      <em style="font-size:13px;color:#64748b;">GitHub →</em>
+    </a>
+  </div>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+</button>
+
+<main id="top">
+  <section class="hero">
+    <video class="hero-video paper" data-paper="dylut" autoplay muted loop playsinline poster="media/dy_v4_poster.jpg">
+      <source src="media/dy_v4.mp4" type="video/mp4">
+    </video>
+    <video class="hero-video paper" data-paper="picuie" autoplay muted loop playsinline poster="media/hero_pic_poster.jpg">
+      <source src="media/pic_v4.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <div class="topbar"><div class="switch"><span class="switch-label">AAAI 2027</span><span style="padding:9px 16px;font-size:15px;font-weight:700;color:#fff;">DY-LUT</span></div></div>
+
+      <div class="paper" data-paper="dylut">
+        <h1>DY-LUT: Depth-Aware YCbCr Lookup Tables <br>for Real-Time Underwater Image Enhancement</h1>
+        <p class="authors">Cunhao Zhu<sup>1*</sup>, Xiangtao Kong<sup>2*</sup>, Dongliang Xu<sup>1†</sup>, Zhiheng Zhang<sup>1</sup>, Tianyu Wang<sup>3</sup>, Yue Yao<sup>1</sup></p>
+        <p class="affils"><sup>1</sup> Shandong University &nbsp; <sup>2</sup> The Hong Kong Polytechnic University<br><sup>3</sup> Mohamed bin Zayed University of Artificial Intelligence<br>* Equal contribution &nbsp; † Corresponding author</p>
+        <div class="pills">
+          <a class="pill" href="https://arxiv.org/abs/2607.22801"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6V3zM14 3v6h6M8 13h8M8 17h5"/></svg>arXiv</a>
+          <a class="pill" href="https://github.com/cunhaozhu/DY-LUT"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+          <a class="pill" href="https://github.com/cunhaozhu/DY-LUT/blob/main/supplementary/DY-LUT_supplementary.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5"/></svg>Supplement</a>
+        </div>
+      </div>
+
+      <div class="paper" data-paper="picuie" hidden>
+        <h1>PIC-UIE: Predicting Image-Adaptive Corrections <br>for Lightweight Underwater Image Enhancement</h1>
+        <p class="authors">Cunhao Zhu<sup>1</sup>, Dongliang Xu<sup>1*</sup>, Xiangtao Kong<sup>2</sup>, Xiaoyan Lu<sup>3</sup>, Tianyu Wang<sup>4</sup>, Yue Yao<sup>1</sup></p>
+        <p class="affils"><sup>1</sup> Shandong University &nbsp; <sup>2</sup> The Hong Kong Polytechnic University<br><sup>3</sup> Shandong Tongyu Network Security Technology Co., Ltd.<br><sup>4</sup> Mohamed bin Zayed University of Artificial Intelligence<br>* Corresponding author</p>
+        <div class="pills">
+          <a class="pill" href="https://arxiv.org/abs/2609.33318"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6V3zM14 3v6h6M8 13h8M8 17h5"/></svg>arXiv</a>
+          <a class="pill" href="https://github.com/cunhaozhu/PIC-UIE"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+          <a class="pill" href="https://github.com/cunhaozhu/PIC-UIE/blob/main/supplementary/PIC-UIE_supplementary.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5"/></svg>Supplement</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="abstract" class="band c1">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <div class="paper" data-paper="dylut">
+        <p>Underwater image enhancement (UIE) is challenged by spatially non-uniform, wavelength-dependent attenuation. Propagation distance and wavelength govern this degradation, while the YCbCr color space separates luminance from chrominance for restoration. We propose <strong>DY-LUT</strong>, a depth-aware YCbCr lookup-table (LUT) framework for real-time image enhancement. A dual-branch encoder predicts image-level fusion weights and a joint pair of pixel-wise degradation indices from image and depth features. These quantities condition learnable 4D LUTs, followed by lightweight local refinement. DY-LUT preserves traditional LUT efficiency while enabling depth-conditioned, spatially adaptive restoration.</p>
+        <div class="stats">
+          <div class="stat"><b>3.56M</b><span>parameters in the enhancement network</span></div>
+          <div class="stat"><b>23.245 dB</b><span>PSNR on UIEB-90, second overall</span></div>
+          <div class="stat"><b>9–304×</b><span>faster than high-capacity baselines</span></div>
+          <div class="stat"><b>~7 ms</b><span>adaptive inference on 4K, over 141 FPS</span></div>
+        </div>
+      </div>
+      <div class="paper" data-paper="picuie" hidden>
+        <p>State-of-the-art underwater image enhancement methods often rely on large backbones and dense image-to-image prediction, limiting their practicality for edge deployment. We propose <strong>PIC-UIE</strong>, a lightweight predictor–executor framework that predicts image-adaptive corrections from a fixed 256×256 RGB thumbnail and applies them to the native-resolution input in the YCbCr color space. The predictor produces seven outputs, organized into spatial correction, nonlinear luminance and coupled chroma mapping, and image-level color calibration. A depth map regularizes the transmission proxy during training, whereas inference uses only the RGB input.</p>
+        <div class="stats">
+          <div class="stat"><b>9,486</b><span>parameters, 0.094 GFLOPs at 256×256</span></div>
+          <div class="stat"><b>24.137 dB</b><span>PSNR and 0.9216 SSIM on UIEB-90</span></div>
+          <div class="stat"><b>55 FPS</b><span>on native 4K images, RTX 4090</span></div>
+          <div class="stat"><b>29.5 FPS</b><span>at 1080P on an 8 GB Jetson Orin NX</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="band c2">
+    <div class="wrap">
+      <h2>Method</h2>
+      <div class="paper" data-paper="dylut">
+        <p>DY-LUT converts the input to YCbCr and reads five channels: luminance, the two chroma channels, the scene depth, and a Sobel gradient of luminance. A shared extractor feeds two branches. The <strong>weight branch</strong> predicts image-level fusion weights over <strong>K = 3</strong> lookup tables, and the <strong>color degradation branch</strong> predicts a joint pair of pixel-wise latent coordinates. Each table is a learnable <strong>4D LUT with 25 bins</strong> per axis, queried at luminance, depth, and the two learned coordinates, and stores a YCbCr residual. A lightweight refinement module then corrects local inconsistencies before conversion back to RGB.</p>
+        <p>Depth is an input, not an estimated output: platforms with onboard ranging or stereo supply it directly, and when only RGB is available a lightweight monocular estimator can be paired with the network. The two learned coordinates are optimized jointly as latent lookup coordinates, without assigning them separate physical meanings.</p>
+        <figure class="plate">
+          <img src="media/dy_fig2.png" alt="DY-LUT overview: pipeline, YCbCr preprocessing, dual-branch encoder, and local refinement.">
+          <figcaption>DY-LUT overview: (a) pipeline, (b) YCbCr preprocessing, (c) dual-branch encoder, and (d) local refinement.</figcaption>
+        </figure>
+      </div>
+      <div class="paper" data-paper="picuie" hidden>
+        <p>PIC-UIE separates prediction from execution. The predictor sees only a fixed <strong>256×256 thumbnail</strong>, so its cost never grows with the input resolution. It emits seven corrections in three groups: a transmission proxy, a veiling-light field, and a luminance-gain field for <strong>spatial correction</strong>; a monotone tone curve and a coupled <strong>9×9 chroma LUT</strong> for nonlinear mapping; and an affine color transform plus a covariance calibration for <strong>image-level color</strong>. The executor applies them to the native-resolution image in YCbCr, and the only learned convolution at full resolution is a 465-parameter luminance refiner.</p>
+        <p>Depth never enters the network. It appears only in a training loss that asks the transmission proxy to follow the relative ordering of scene distance, so the deployed model stays RGB-only and contains no depth estimator.</p>
+        <figure class="plate">
+          <img src="media/pic_fig2.png" alt="PIC-UIE overview: a thumbnail predictor and a native-resolution YCbCr executor.">
+          <figcaption>Overview of PIC-UIE. The predictor estimates seven corrections from a fixed 256×256 thumbnail, and the YCbCr executor applies them at native resolution. Depth supervises the transmission proxy only during training.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="band c3">
+    <div class="wrap">
+      <h2>Results</h2>
+      <div class="paper" data-paper="dylut">
+        <p>All learned methods are retrained only on UIEB-800. Green marks the best result and pale green the second best.</p>
+        <div class="table-wrap">
+          <table class="main">
+            <thead>
+              <tr><th>Method</th><th>Venue</th><th>Params</th><th>UIEB-90 PSNR ↑</th><th>UIEB-90 SSIM ↑</th><th>Time (ms) ↓</th><th>LSUI PSNR ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>IBLA</td><td>TIP'17</td><td>—</td><td>14.48</td><td>0.6153</td><td>11.55</td><td>15.18</td></tr>
+              <tr><td>FUnIE-GAN</td><td>RA-L'20</td><td>7.02M</td><td>18.969</td><td>0.7834</td><td class="second">10.97</td><td>18.058</td></tr>
+              <tr><td>PUIE-Net</td><td>ECCV'22</td><td class="best">1.40M</td><td>21.695</td><td>0.8941</td><td>1035</td><td>20.995</td></tr>
+              <tr><td>SMDR-IS</td><td>AAAI'24</td><td>12.6M</td><td class="best">23.710</td><td>0.8959</td><td>106.5</td><td>20.609</td></tr>
+              <tr><td>HCLR-Net</td><td>IJCV'24</td><td>4.87M</td><td>22.057</td><td>0.8663</td><td>369.9</td><td class="second">20.748</td></tr>
+              <tr><td>WF-Diff</td><td>CVPR'24</td><td>100.6M</td><td>20.354</td><td>0.8787</td><td>3283</td><td>19.779</td></tr>
+              <tr><td>HUPE</td><td>IJCV'25</td><td>12.18M</td><td>23.18</td><td>0.8930</td><td>99.50</td><td>20.79</td></tr>
+              <tr><td>DTI-UIE</td><td>TIP'26</td><td>9.5M</td><td>20.920</td><td>0.8608</td><td>44.35</td><td class="second">21.09</td></tr>
+              <tr><td>DY-LUT</td><td>—</td><td class="second">3.56M</td><td class="second">23.245</td><td class="second">0.8994</td><td class="best">10.79</td><td class="best">21.14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Quality metrics at 256×256. Enhancement time at native resolution, excluding depth acquisition. A subset of the compared methods is shown; the full table is in the paper.</p>
+        <h3>Quality and speed</h3>
+        <p>On UIEB-90, DY-LUT ranks second in PSNR and SSIM while using 3.56M parameters and <strong>10.79 ms</strong>. Only SMDR-IS scores higher, and DY-LUT is <strong>9.9× faster</strong> with about 3.5× fewer parameters. It is <strong>304× faster than WF-Diff</strong> and also ahead of it in PSNR. On zero-shot LSUI, under the same UIEB-only training, DY-LUT records the <strong>best PSNR and SSIM</strong>.</p>
+        <figure class="plate">
+          <img src="media/dy_fig3.png" alt="Qualitative comparisons on near-, far-, and mixed-depth scenes.">
+          <figcaption>Qualitative comparisons on near-, far-, mixed-depth, and cross-dataset scenes.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="media/dy_fig4.png" alt="Zero-shot qualitative comparisons on U45 and UIEB-C60.">
+          <figcaption>Zero-shot qualitative comparisons on U45 and UIEB-C60.</figcaption>
+        </figure>
+        <h3>High resolution and downstream tasks</h3>
+        <p>On UIQAD, adaptive inference runs at <strong>141 FPS</strong> for both 1080P and 4K on an RTX 4090D, since downsampling bounds the internal workload. It trails only SMDR-IS in UIQM and UISM, and SMDR-IS runs at 1.4 FPS at 4K, nearly 100× slower. Downstream, with a fixed detector, DY-LUT reaches the best detection accuracy on RUOD (<strong>0.8578 mAP@0.5</strong>) and the most SIFT matches on FLSea (<strong>661</strong>).</p>
+        <figure class="plate">
+          <img class="narrow" src="media/dy_fig5.png" alt="4K qualitative comparison on UIQAD.">
+          <figcaption>4K qualitative comparison on UIQAD. DY-LUT uses adaptive inference.</figcaption>
+        </figure>
+        <h3>What the ablations say</h3>
+        <p>Adding depth lifts RGB lookup from 19.10 to 20.79 dB and YCbCr lookup from 20.87 to 21.73 dB, and YCbCr wins in both settings. Replacing the fixed chroma coordinates with the learned index pair then raises the result to <strong>23.245 dB</strong>. The same network also tolerates the depth source: swapping the estimator without retraining costs at most <strong>0.763 dB</strong>, and retraining per source recovers everything.</p>
+        <figure class="plate">
+          <img class="narrow" src="media/dy_fig6.png" alt="Channel-wise PSNR in YCbCr and RGB.">
+          <figcaption>Channel-wise PSNR on UIEB-90. DY-LUT closes the gap between the chroma channels.</figcaption>
+        </figure>
+      </div>
+
+      <div class="paper" data-paper="picuie" hidden>
+        <p>All baselines are retrained on UIEB-800 with their official code. Green marks the best result and pale green the second best.</p>
+        <div class="table-wrap">
+          <table class="main">
+            <thead>
+              <tr><th>Method</th><th>Venue</th><th>Params</th><th>UIEB-90 PSNR ↑</th><th>UIEB-90 SSIM ↑</th><th>LSUI PSNR ↑</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>FUnIE-GAN</td><td>RA-L'20</td><td>7.02M</td><td>18.969</td><td>0.7834</td><td>18.058</td></tr>
+              <tr><td>Shallow-UWnet</td><td>AAAI'21</td><td>219K</td><td>17.279</td><td>0.7237</td><td>20.311</td></tr>
+              <tr><td>PUIE-Net</td><td>ECCV'22</td><td>1.9M</td><td>21.695</td><td>0.8941</td><td>20.995</td></tr>
+              <tr><td>NU²Net</td><td>AAAI'23</td><td>3.15M</td><td>23.202</td><td>0.9019</td><td class="best">21.497</td></tr>
+              <tr><td>SMDR-IS</td><td>AAAI'24</td><td>12.6M</td><td class="second">23.710</td><td>0.8959</td><td>20.609</td></tr>
+              <tr><td>LiteEnhanceNet</td><td>ESWA'24</td><td class="second">13.7K</td><td>21.212</td><td>0.8444</td><td>20.282</td></tr>
+              <tr><td>WF-Diff</td><td>CVPR'24</td><td>100.6M</td><td>20.354</td><td>0.8787</td><td>19.779</td></tr>
+              <tr><td>PIC-UIE</td><td>—</td><td class="best">9.5K</td><td class="best">24.137</td><td class="best">0.9216</td><td class="second">21.320</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">A subset of the compared methods is shown; the full comparison, including MSE, LPIPS and PCQI, is in the paper.</p>
+        <h3>Quality at a small budget</h3>
+        <p>On UIEB-90, PIC-UIE records the <strong>highest PSNR and SSIM</strong> in the comparison, 24.137 dB and 0.9216, together with the lowest MSE and LPIPS. It leads SMDR-IS by 0.427 dB and 0.0257 SSIM. On zero-shot LSUI it ranks <strong>second in PSNR</strong> at 21.320 dB, using 9.5K parameters and 0.094 GFLOPs.</p>
+        <figure class="plate">
+          <img src="media/pic_fig3.png" alt="Qualitative comparison on UIEB-90 and zero-shot LSUI.">
+          <figcaption>Qualitative comparison on UIEB-90 and zero-shot LSUI.</figcaption>
+        </figure>
+        <h3>Native resolution and downstream tasks</h3>
+        <p>Because the predictor always runs at 256×256, cost scales gently with resolution: <strong>181.9 FPS at 1080P and 55.0 FPS at 4K</strong> on an RTX 4090, which is 2.34× and 3.14× faster than the fastest native-resolution baseline. The same FP32 model, unchanged, reaches <strong>29.5 FPS at 1080P on an 8 GB Jetson Orin NX</strong> and 51.7 FPS on a Tesla T4. On FLSea it produces the most SIFT matches and inliers, <strong>2,185 and 2,078</strong>, with 95.1% of matches surviving RANSAC, and it ranks second on URPC2019 detection at 0.751 mAP@50.</p>
+        <figure class="plate">
+          <img src="media/pic_fig4.png" alt="Native 4K qualitative comparison on UIQAD.">
+          <figcaption>Native 4K qualitative comparison on UIQAD.</figcaption>
+        </figure>
+        <h3>Where the gain comes from</h3>
+        <p>At a matched parameter budget, dense RGB and YCbCr residual predictors reach 20.940 and 20.880 dB, while the structured corrections reach <strong>24.137 dB</strong> with only 59 extra parameters. Widening the predictor up to 53× adds at most 0.201 dB on UIEB and loses accuracy on LSUI. Depth supervision, which adds nothing at inference time, is worth 0.240 dB on UIEB-90, and the learned transmission proxy correlates positively with scene depth on <strong>88 of 90</strong> test images.</p>
+        <div class="pair">
+          <figure class="plate">
+            <img src="media/pic_fig5.png" alt="Predictor-capacity scan on UIEB and LSUI.">
+            <figcaption>Predictor-capacity scan. Width 16 is best on LSUI at every tested width above it.</figcaption>
+          </figure>
+          <figure class="plate">
+            <img src="media/pic_fig6.png" alt="Depth-consistency diagnostic on UIEB-90.">
+            <figcaption>Depth consistency on UIEB-90: mean correlation 0.729, median 0.785.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="band c4">
+    <div class="wrap">
+      <h2>BibTeX</h2>
+      <div class="bib-wrap">
+        <div class="paper" data-paper="dylut">
+          <pre>@misc{zhu2026dylut,
+      title={DY-LUT: Depth-Aware YCbCr Lookup Tables for Real-Time Underwater Image Enhancement},
+      author={Cunhao Zhu and Xiangtao Kong and Dongliang Xu and Zhiheng Zhang and Tianyu Wang and Yue Yao},
+      year={2026},
+      eprint={2607.22801},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2607.22801},
+}</pre>
+        </div>
+        <div class="paper" data-paper="picuie" hidden>
+          <pre>@misc{zhu2026picuie,
+      title={PIC-UIE: Predicting Image-Adaptive Corrections for Lightweight Underwater Image Enhancement},
+      author={Cunhao Zhu and Dongliang Xu and Xiangtao Kong and Xiaoyan Lu and Tianyu Wang and Yue Yao},
+      year={2026},
+      eprint={2609.33318},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2609.33318},
+}</pre>
+        </div>
+      </div>
+      <button id="copy" type="button">Copy BibTeX</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Both papers were accepted to AAAI 2027. Figures and numbers are taken from the papers. Hero footage via Wikimedia Commons: Davies Reef time-lapse by the Australian Institute of Marine Science (CC BY 3.0), and black-blotched porcupinefish by Aziz T. Saltik (CC BY-SA 3.0).</p></div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
