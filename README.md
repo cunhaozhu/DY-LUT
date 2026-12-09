@@ -1,5 +1,7 @@
 # DY-LUT: Depth-Aware YCbCr Lookup Tables for Real-Time Underwater Image Enhancement
 
+Accepted to AAAI 2027.
+
 Paper: https://arxiv.org/abs/2607.22801
 
 Project page: https://cunhaozhu.github.io/DY-LUT/
